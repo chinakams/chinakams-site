@@ -474,4 +474,25 @@ addEventListener('hashchange',onHash);route();
 @media(max-width:700px){#some .tz{grid-template-columns:repeat(3,1fr);gap:12px 8px}#some .tz .art{height:104px;border-radius:12px}#some .tz b{font-size:.82rem;line-height:1.2}}
 @media(prefers-reduced-motion:reduce){*:hover{translate:none!important;scale:none!important}}
 </style>
+<style>
+@media(hover:none){.rv{opacity:calc(.25 + var(--rv,1)*.75);scale:calc(.9 + var(--rv,1)*.1);translate:0 calc((1 - var(--rv,1))*26px);will-change:opacity,scale,translate}
+.rv.tch{scale:1.04;translate:0 -4px;transition:scale .18s,translate .18s;box-shadow:0 14px 30px rgb(90 30 8/.22)}}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1!important;scale:none!important;translate:none!important}}
+</style>
+<script>
+// phones: things grow into place as they scroll in, and fade back as they scroll out below; a touch lifts what the finger is on
+(()=>{if(!matchMedia('(hover:none)').matches)return;
+const S='.grid li,#tz li,.why li,.srv>div,.num>div,.rev li,.part li,.sec h2,.lead,.pc,.ph ul li,.mi svg,.way li,.con dl>div,form label,.end .b,.more .b';
+let els=[];const scan=()=>{els=[...document.querySelectorAll(S)].filter(e=>!e.closest('.hero,header,#ap'));els.forEach(e=>e.classList.add('rv'))};
+const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches||document.documentElement.classList.contains('still');
+let t=0;const run=()=>{t=0;const H=innerHeight;for(const e of els){if(!e.offsetParent){continue}const r=e.getBoundingClientRect();
+ const p=calm()?1:Math.max(0,Math.min(1,(H-r.top)/(H*.32)));e.style.setProperty('--rv',p.toFixed(3))}};
+const go=()=>{if(!t){t=1;requestAnimationFrame(run)}};
+addEventListener('scroll',go,{passive:true});addEventListener('resize',go);
+addEventListener('hashchange',()=>setTimeout(()=>{scan();run()},60));
+addEventListener('touchstart',e=>{const x=e.target.closest&&e.target.closest('.rv');document.querySelectorAll('.rv.tch').forEach(y=>y!==x&&y.classList.remove('tch'));if(x)x.classList.add('tch')},{passive:true});
+['touchend','touchcancel'].forEach(n=>addEventListener(n,()=>setTimeout(()=>document.querySelectorAll('.rv.tch').forEach(y=>y.classList.remove('tch')),160),{passive:true}));
+new MutationObserver(()=>{scan();go()}).observe(document.getElementById('grid'),{childList:true});
+scan();run();setTimeout(()=>{scan();run()},400)})();
+</script>
 </body></html>
