@@ -325,7 +325,7 @@ $('story2').innerHTML=$('story').innerHTML.replace(/<(\/?)p>/g,(m,c)=>c?'</p></d
 // quote button: opens WhatsApp with the product's name and its own link
 const SITE=/(^|\.)chinakams\.com$|\.netlify\.app$/.test(location.hostname)?location.origin+'/':'https://chinakams.com/';
 const quote=(n,h)=>`<a class="q" href="${WA}?text=${encodeURIComponent('שלום מנחם, אשמח לקבל הצעת מחיר עבור המוצר: '+n.replace(/<[^>]+>/g,'')+'\n'+SITE+'#'+h)}">${document.querySelector('.fl .wa').innerHTML}<span>לקבלת הצעת מחיר</span></a>`;
-$('tz').innerHTML=['havdalah-stand','writing-stand','@house','eternel','paint-kit','wood-brush','sun-cap','feather-flag','notre-vin'].map(k=>k[0]=='@'?{id:'',cover:`img/${k.slice(1)}.webp`,name:GALLERY.find(g=>g[0]==k.slice(1))[1],go:'#work'}:PROJECTS.find(p=>p.id==k)).map(p=>`<li><a href="${p.go||'#project-'+p.id}"><div class="art">${p.cover?`<img src="${p.cover}" alt="" loading="lazy">`:p.pics?`<img class="fit" src="${p.cut}" alt="" loading="lazy">`:art(p)}</div><b>${p.name}</b></a></li>`).join('');
+$('tz').innerHTML=['havdalah-stand','writing-stand','@house','eternel','paint-kit','wood-brush','sun-cap','feather-flag','notre-vin'].map(k=>k[0]=='@'?{id:'',cover:`img/${k.slice(1)}.webp`,name:GALLERY.find(g=>g[0]==k.slice(1))[1],go:'#work'}:PROJECTS.find(p=>p.id==k)).map(p=>{const c=p.cover&&/\/(stand|house|brush-pair|cap-pair|flag-2|bag)\.webp$/.test(p.cover)?p.cover.replace('img/','img/nb-'):'';return `<li><a href="${p.go||'#project-'+p.id}"><div class="art">${c?`<img class="nb" src="${c}" alt="" loading="lazy">`:p.cover?`<img src="${p.cover}" alt="" loading="lazy">`:p.pics?`<img class="fit" src="${p.cut}" alt="" loading="lazy">`:art(p)}</div><b>${p.name}</b></a></li>`}).join('');
 $('grid').innerHTML=PROJECTS.map((p,i)=>`<li><a href="#project-${p.id}"><div class="art c${[0,3,1,3,2,0,3][i]}">${p.cover?`<img src="${p.cover}" alt="">`:p.pics?`<img class="fit" src="${p.cut}" alt="">`:art(p)}</div><h3>${p.name}</h3>${p.client?`<p>${p.client}</p>`:''}</a>${quote(p.name,'project-'+p.id)}</li>`).join('');
 $('gal').innerHTML=GALLERY.map(g=>`<li id="item-${g[0]}"><img src="img/${g[0]}.webp" alt="${g[1]}" loading="lazy"><b>${g[1]}</b><span>${g[2]}</span>${quote(g[1]+(g[2]?' ('+g[2]+')':''),'item-'+g[0])}</li>`).join('');
 const strip=(id,l)=>$(id).innerHTML=[0,1,2,3,4].map(k=>l.map(x=>`<i style="background:${x[2]||'#fff'}"><img src="img/l-${x[0]}.webp" alt="${k?'':x[1]}"></i>`).join('')).join('');
@@ -455,7 +455,7 @@ addEventListener('hashchange',onHash);route();
 .mi svg:hover{translate:0 -8px;scale:1.14;box-shadow:0 14px 26px rgb(90 30 8/.28)}
 }
 #some .tz{grid-template-columns:repeat(3,1fr);gap:18px 16px;margin-top:22px}#some .tz .art{height:190px;border-radius:16px}#some .tz b{font-size:1rem}
-#some .more{text-align:center;margin-top:28px}
+#some .more{text-align:center;margin-top:28px}#some .tz .art img.nb{border-radius:0;filter:drop-shadow(0 10px 14px rgb(90 30 8/.22))}
 #some .tz{max-width:900px;margin-inline:auto}#some .tz .art{height:auto!important;aspect-ratio:1;background:#f6efe9}#some .tz .art img{inset:7%!important;width:86%!important;height:86%!important;object-fit:contain;transform:none!important;border-radius:10px}
 @media(max-width:700px){#some .tz{grid-template-columns:repeat(3,1fr);gap:12px 8px}#some .tz .art{height:104px;border-radius:12px}#some .tz b{font-size:.82rem;line-height:1.2}}
 @media(prefers-reduced-motion:reduce){*:hover{translate:none!important;scale:none!important}}
