@@ -454,7 +454,16 @@ addEventListener('hashchange',onHash);route();
 }
 #some .tz{grid-template-columns:repeat(3,1fr);gap:18px 16px;margin-top:22px}#some .tz .art{height:190px;border-radius:16px}#some .tz b{font-size:1rem}
 #some .more{text-align:center;margin-top:28px}
-.hero h1.vt{line-height:0;margin-inline:auto}.hero h1.vt .ttl{display:block;width:min(86vw,620px);height:auto;margin:0 auto;filter:drop-shadow(0 4px 18px rgb(90 30 8/.35))}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* every button sits in the middle */
+main a.b:not(.skip),main button.b{display:flex;width:fit-content;margin-inline:auto;justify-content:center}
+main .cta{justify-content:center!important;flex-wrap:wrap}
+.end .w,.mini .w{flex-direction:column;align-items:center;text-align:center}.end .w>*{margin-inline:auto}.end .w .b{margin-top:10px}
+.mini .w>div{text-align:center}
+.ph .q,.grid .q{display:flex;width:fit-content;margin-inline:auto}
+.ph .w>div:first-child{text-align:center}
+#contact form .b{width:100%}
+.row{display:grid!important;grid-template-columns:auto auto;justify-content:center;gap:12px}.row .b{grid-column:1/-1;justify-self:center;margin:4px 0 0!important}
+.hero h1.vt{line-height:0;margin-inline:auto}.hero h1.vt .ttl{display:block;width:min(70vw,470px);height:auto;margin:0 auto;filter:drop-shadow(0 4px 18px rgb(90 30 8/.35))}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .srv svg{animation:icb 3.4s ease-in-out infinite}.srv>div:nth-child(2) svg{animation-delay:-.8s}.srv>div:nth-child(3) svg{animation-delay:-1.6s}.srv>div:nth-child(4) svg{animation-delay:-2.4s}
 .on .drop{animation:drop 2.4s cubic-bezier(.5,0,.4,1) infinite alternate}.on .truck{animation:truck 2.2s ease-in-out infinite alternate}#work .w>.b.d{margin-top:22px}
 .why li{cursor:pointer;transition:background .25s,border-color .25s,color .25s}.why li.on,.why li.on:first-child{background:var(--sun);border-color:var(--sun);color:var(--ink)}.why li.on p,.why li.on:first-child p{color:var(--ink)}.why li.on svg,.why li.on:first-child svg{color:#c8321e}
