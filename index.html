@@ -326,8 +326,11 @@ $('story2').innerHTML=$('story').innerHTML.replace(/<(\/?)p>/g,(m,c)=>c?'</p></d
 const SITE=/(^|\.)chinakams\.com$|\.netlify\.app$/.test(location.hostname)?location.origin+'/':'https://chinakams.com/';
 const quote=(n,h)=>`<a class="q" href="${WA}?text=${encodeURIComponent('שלום מנחם, אשמח לקבל הצעת מחיר עבור המוצר: '+n.replace(/<[^>]+>/g,'')+'\n'+SITE+'#'+h)}">${document.querySelector('.fl .wa').innerHTML}<span>לקבלת הצעת מחיר</span></a>`;
 $('tz').innerHTML=['havdalah-stand','writing-stand','@house','eternel','paint-kit','wood-brush','sun-cap','feather-flag','notre-vin'].map(k=>k[0]=='@'?{id:'',cover:`img/${k.slice(1)}.webp`,name:GALLERY.find(g=>g[0]==k.slice(1))[1],go:'#work'}:PROJECTS.find(p=>p.id==k)).map(p=>{const c=p.cover&&/\/(stand|house|brush-pair|cap-pair|flag-2|bag)\.webp$/.test(p.cover)?p.cover.replace('img/','img/nb-'):'';return `<li><a href="${p.go||'#project-'+p.id}"><div class="art">${c?`<img class="nb" src="${c}" alt="" loading="lazy">`:p.cover?`<img src="${p.cover}" alt="" loading="lazy">`:p.pics?`<img class="fit" src="${p.cut}" alt="" loading="lazy">`:art(p)}</div><b>${p.name}</b></a></li>`}).join('');
-$('grid').innerHTML=PROJECTS.map((p,i)=>`<li><a href="#project-${p.id}"><div class="art c${[0,3,1,3,2,0,3][i]}">${p.cover?`<img src="${p.cover}" alt="">`:p.pics?`<img class="fit" src="${p.cut}" alt="">`:art(p)}</div><h3>${p.name}</h3>${p.client?`<p>${p.client}</p>`:''}</a>${quote(p.name,'project-'+p.id)}</li>`).join('');
-$('gal').innerHTML=GALLERY.map(g=>`<li id="item-${g[0]}"><img src="img/${g[0]}.webp" alt="${g[1]}" loading="lazy"><b>${g[1]}</b><span>${g[2]}</span>${quote(g[1]+(g[2]?' ('+g[2]+')':''),'item-'+g[0])}</li>`).join('');
+const TILE={'notre-vin':'nb-bag','writing-stand':'nb-stand','cteen-mezuzah':'mz-cut','eternel':'nb-et-bags','paint-kit':'pk-box','wood-brush':'nb-brush-pair','sun-cap':'nb-cap-pair','feather-flag':'nb-flag-2','havdalah-stand':'hv-red','tzedaka-box':'nb-tz-front','shabbes-box':'sb-box','challah-apron':'nw-apron-cut','shabbat-candles':'nw-candles-cut','cteen-lounge':'nw-beanbag-cut','canvas-pouch':'nb-nw-canvas2',globe:'nb-globe',siddur:'nb-siddur',house:'nb-house',board2:'board2',flask:'nb-flask',kippa:'nb-kippa',lamp:'nb-lamp',charge:'nb-charge',stander:'nb-stander','tzedaka-leather':'nb-tzedaka-leather'};
+const cut=f=>/^nb-|-cut$/.test(f)&&f!=='mz-cut';
+const tile=(k,name)=>{const f=TILE[k];return `<div class="art sq"><img class="${cut(f)?'nb':'ph0'}" src="img/${f}.webp" alt="" loading="lazy"></div><h3>${name}</h3>`};
+$('grid').innerHTML=PROJECTS.map(p=>`<li><a href="#project-${p.id}">${tile(p.id,p.name)}</a>${quote(p.name,'project-'+p.id)}</li>`).join('')+GALLERY.map(g=>`<li id="item-${g[0]}">${tile(g[0],g[1])}${quote(g[1],'item-'+g[0])}</li>`).join('');
+$('gal').innerHTML=[].map(g=>`<li id="item-${g[0]}"><img src="img/${g[0]}.webp" alt="${g[1]}" loading="lazy"><b>${g[1]}</b><span>${g[2]}</span>${quote(g[1]+(g[2]?' ('+g[2]+')':''),'item-'+g[0])}</li>`).join('');
 const strip=(id,l)=>$(id).innerHTML=[0,1,2,3,4].map(k=>l.map(x=>`<i style="background:${x[2]||'#fff'}"><img src="img/l-${x[0]}.webp" alt="${k?'':x[1]}"></i>`).join('')).join('');
 strip('mq',LOGOS.slice(0,7));strip('mq2',LOGOS.slice(7));
 
@@ -456,6 +459,13 @@ addEventListener('hashchange',onHash);route();
 }
 #some .tz{grid-template-columns:repeat(3,1fr);gap:18px 16px;margin-top:22px}#some .tz .art{height:190px;border-radius:16px}#some .tz b{font-size:1rem}
 #some .more{text-align:center;margin-top:28px}
+#work .gh,#gal{display:none}
+#grid{grid-template-columns:repeat(3,1fr);gap:30px 20px}#grid li,#grid li:nth-child(n){grid-column:auto!important}
+#grid .art.sq{height:auto!important;aspect-ratio:1;background:#f6efe9;border-radius:20px}
+#grid .art.sq img{inset:7%!important;width:86%!important;height:86%!important;object-fit:contain;transform:none!important}
+#grid .art.sq img.ph0{border-radius:12px}#grid .art.sq img.nb{filter:drop-shadow(0 10px 14px rgb(90 30 8/.22))}
+#grid h3{font-size:1.08rem;line-height:1.3}
+@media(max-width:700px){#grid{grid-template-columns:1fr 1fr;gap:22px 12px}#grid .art.sq{border-radius:14px}#grid h3{font-size:.98rem}#grid .q{font-size:.85rem;padding-inline:10px 12px}}
 .why li:first-child{background:#fff;border-color:var(--line);color:var(--ink)}.why li:first-child svg{color:var(--clay)}.why li:first-child p{color:var(--soft)}.why li:first-child:hover{background:var(--sun);border-color:var(--sun)}.why li:first-child:hover p{color:var(--ink)}.why li:first-child:hover svg{color:#c8321e}
 @media(min-width:861px){.band{padding-block:clamp(36px,4vw,56px)}.band span{font-size:clamp(1.3rem,2.2vw,1.9rem)}.band bdi{font-size:clamp(2.4rem,6.2vw,5.4rem)}.band .l2{margin-top:clamp(18px,2.4vw,30px)}}.art img[src*="/nb-"]{inset:8%!important;width:84%!important;height:84%!important;object-fit:contain;transform:none!important;border-radius:0}#some .tz .art img.nb{border-radius:0;filter:drop-shadow(0 10px 14px rgb(90 30 8/.22))}
 #some .tz{max-width:900px;margin-inline:auto}#some .tz .art{height:auto!important;aspect-ratio:1;background:#f6efe9}#some .tz .art img{inset:7%!important;width:86%!important;height:86%!important;object-fit:contain;transform:none!important;border-radius:10px}
