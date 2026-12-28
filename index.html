@@ -477,7 +477,7 @@ main section:not(.txt) .lead{margin-inline:auto}
 .ph .w{text-align:center}.ph .w>div{display:flex;flex-direction:column;align-items:center}
 .route li{text-align:center}
 #contact input,#contact textarea{text-align:right}
-.hero h1.vt{line-height:0;margin-inline:auto}.hero h1.vt .ttl{display:block;width:min(70vw,470px);height:auto;margin:0 auto;filter:drop-shadow(0 4px 18px rgb(90 30 8/.35))}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.hero h1.vt{line-height:0;margin-inline:auto}.hero h1.vt .ttl{display:block;width:min(70vw,470px);height:auto;margin:0 auto;filter:drop-shadow(0 4px 18px rgb(90 30 8/.35))}.sr{position:absolute;top:0;right:0;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .srv svg{animation:icb 3.4s ease-in-out infinite}.srv>div:nth-child(2) svg{animation-delay:-.8s}.srv>div:nth-child(3) svg{animation-delay:-1.6s}.srv>div:nth-child(4) svg{animation-delay:-2.4s}
 .on .drop{animation:drop 2.4s cubic-bezier(.5,0,.4,1) infinite alternate}.on .truck{animation:truck 2.2s ease-in-out infinite alternate}#work .w>.b.d{margin-top:22px}
 .why li{cursor:pointer;transition:background .25s,border-color .25s,color .25s}.why li.on,.why li.on:first-child{background:var(--sun);border-color:var(--sun);color:var(--ink)}.why li.on p,.why li.on:first-child p{color:var(--ink)}.why li.on svg,.why li.on:first-child svg{color:#c8321e}
@@ -631,9 +631,9 @@ let cur=-1;const tl=()=>{if($('home').hidden)return;const r=ol.getBoundingClient
 const fs=$('some'),tz=$('tz');const fan=()=>{if($('home').hidden)return;const L=[...tz.children],n=L.length;if(!n)return;const r=fs.getBoundingClientRect(),H=innerHeight,sm=innerWidth<700;
  const P=still()?1:Math.max(0,Math.min(1,(-r.top+H*.1)/(r.height-H*1.05)));const e=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
  const p1=e(Math.min(1,P/.4)),q=e(Math.max(0,Math.min(1,(P-.45)/.45)));
- const w=L[0].offsetWidth,h=L[0].offsetHeight,cols=sm?3:5,g=sm?10:22,rows=Math.ceil(n/cols);
+ const VW=document.documentElement.clientWidth,cols=VW<1000?3:5,g=VW<700?10:22,cw=Math.floor(Math.min(VW<700?120:200,(Math.min(VW,1240)-48-(cols-1)*g)/cols));L.forEach(l=>{if(l.offsetWidth!==cw){l.style.width=cw+'px';l.style.marginLeft=(-cw/2)+'px'}});const w=cw,h=L[0].offsetHeight,rows=Math.ceil(n/cols);
  const th=rows*h+(rows-1)*g;if(Math.abs(tz.offsetHeight-th)>2)tz.style.height=th+'px';
- const gap=sm?Math.min(34,(innerWidth-w-20)/(n-1)):Math.min(118,(Math.min(innerWidth,1240)-240)/(n-1)),sp=sm?7:8,mid=-(th-h)/2;
+ const gap=Math.min(VW<700?34:118,(Math.min(VW,1240)-w-40)/(n-1)),sp=sm?7:8,mid=-(th-h)/2;
  L.forEach((l,i)=>{const k=i-(n-1)/2,j=((i*37)%7-3)*.9;
   const xf=-k*gap*p1,yf=mid+(1-p1)*(-i*2)+Math.abs(k)*Math.abs(k)*(sm?2.2:3.4)*p1,rf=k*sp*p1+(1-p1)*j;
   const R=Math.floor(i/cols),C=i%cols,m=Math.min(cols,n-R*cols),xg=((m-1)/2-C)*(w+g),yg=-(rows-1-R)*(h+g);
