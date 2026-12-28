@@ -264,7 +264,7 @@ input,textarea{display:block;width:100%;margin-top:6px;border:1.5px solid #b98e7
 <div><h2>ניווט</h2><ul><li><a href="#services">השירותים</a></li><li><a href="#process">איך זה עובד</a></li><li><a href="#work">תיק עבודות</a></li><li><a href="#about">אודות</a></li><li><a href="#contact">צור קשר</a></li></ul></div>
 <div><h2>צרו קשר</h2><ul><li><span class="tel"><a href="tel:+972584377081"><bdi class="no" dir="ltr">058-43-770-81</bdi></a><a class="ti te" href="tel:+972584377081" aria-label="התקשרו אלינו"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 2a12 12 0 005.500 5.500L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg></a><a class="ti wa" href="https://wa.me/972584377081" aria-label="כתבו לנו בוואטסאפ"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 21l1.500-4.500a9 9 0 113.200 3.100z"/><path d="M9 7.500c-1 .8-.9 2.200.4 4s3 3.300 4.500 3.500c1.200.1 2-.7 2.100-1.600l-2.200-1-1 1c-1-.4-1.900-1.300-2.400-2.300l.8-1-1-2.200z" fill="currentColor" stroke="none"/></svg></a></span></li><li><a href="mailto:chinakams22@gmail.com">chinakams22@gmail.com</a></li><li><bdi>www.chinakams.com</bdi></li><li><span class="soc"><a class="ti" href="https://www.facebook.com/share/1ELsDdNyGJ/" target="_blank" rel="noopener" aria-label="ChinaKams בפייסבוק"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.500 21v-8h2.700l.4-3.200h-3.100V7.800c0-.9.3-1.600 1.600-1.600h1.700V3.300c-.3 0-1.300-.1-2.500-.1-2.400 0-4.100 1.500-4.100 4.200v2.400H7.500V13h2.700v8z" fill="currentColor"/></svg></a><a class="ti" href="https://www.instagram.com/chinakams" target="_blank" rel="noopener" aria-label="ChinaKams באינסטגרם"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3.500" y="3.500" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".8" fill="currentColor"/></svg></a></span></li></ul></div>
 <div><h2>משפטי</h2><ul><li><a href="#accessibility">הצהרת נגישות</a></li><li><a href="#privacy">מדיניות פרטיות</a></li><li><a href="#cookies">מדיניות עוגיות</a></li></ul></div></div>
-<div class="z"><span>עוסק מורשה 314839663</span><span>אפיון: <bdi>DAVIDI</bdi></span></div></div></footer>
+<div class="z"><span>אפיון: <bdi>DAVIDI</bdi></span></div></div></footer>
 <button class="bk" id="bk" hidden><span aria-hidden="true">→</span> חזרה למקום שהייתם</button>
 <div class="fl" id="fl"><a class="te" href="tel:+972584377081" aria-label="התקשרו אלינו"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M5 3h4l2 5-2.5 2a12 12 0 005.500 5.500L16 13l5 2v4a2 2 0 01-2 2A16 16 0 013 5a2 2 0 012-2z"/></svg></a><a class="wa" href="https://wa.me/972584377081" aria-label="כתבו לנו בוואטסאפ"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M3 21l1.500-4.500a9 9 0 113.200 3.100z"/><path d="M9 7.500c-1 .8-.9 2.200.4 4s3 3.300 4.500 3.500c1.200.1 2-.7 2.100-1.600l-2.200-1-1 1c-1-.4-1.900-1.300-2.400-2.300l.8-1-1-2.200z" fill="currentColor" stroke="none"/></svg></a></div>
 <button id="ab" aria-label="אפשרויות נגישות" aria-expanded="false" aria-controls="ap"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4" r="1.500" fill="currentColor"/><path d="M4 8.500l8 1 8-1M12 9.500V14l-3.500 7M12 14l3.500 7"/></svg></button>
@@ -463,6 +463,20 @@ main .cta{justify-content:center!important;flex-wrap:wrap}
 .ph .w>div:first-child{text-align:center}
 #contact form .b{width:100%}
 .row{display:grid!important;grid-template-columns:auto auto;justify-content:center;gap:12px}.row .b{grid-column:1/-1;justify-self:center;margin:4px 0 0!important}
+/* all text centred (the policy pages stay right-aligned for reading) */
+main section:not(.txt),main section:not(.txt) :is(h1,h2,h3,p,li,dt,dd,b,span,blockquote,label,small,footer),.foot{text-align:center}
+main section:not(.txt) .lead{margin-inline:auto}
+#why .why li,#why .why li:first-child{align-items:center}
+.part .w{text-align:center}.part ul{display:grid;justify-items:center}
+.ab .t,.ab p{margin-inline:auto}
+.hi{justify-content:center;flex-direction:column}#story2{columns:1;max-width:720px;margin-inline:auto}
+.rev footer{justify-content:center}.rev blockquote::after{right:50%;margin-right:-14px}
+.con dl>div{display:flex;flex-direction:column;align-items:center}.tel,.soc{justify-content:center}
+.foot .g>*{display:flex;flex-direction:column;align-items:center}.foot .z{justify-content:center}
+.gh{justify-content:center;flex-direction:column;align-items:center}
+.ph .w{text-align:center}.ph .w>div{display:flex;flex-direction:column;align-items:center}
+.route li{text-align:center}
+#contact input,#contact textarea{text-align:right}
 .hero h1.vt{line-height:0;margin-inline:auto}.hero h1.vt .ttl{display:block;width:min(70vw,470px);height:auto;margin:0 auto;filter:drop-shadow(0 4px 18px rgb(90 30 8/.35))}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .srv svg{animation:icb 3.4s ease-in-out infinite}.srv>div:nth-child(2) svg{animation-delay:-.8s}.srv>div:nth-child(3) svg{animation-delay:-1.6s}.srv>div:nth-child(4) svg{animation-delay:-2.4s}
 .on .drop{animation:drop 2.4s cubic-bezier(.5,0,.4,1) infinite alternate}.on .truck{animation:truck 2.2s ease-in-out infinite alternate}#work .w>.b.d{margin-top:22px}
