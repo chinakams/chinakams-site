@@ -164,11 +164,7 @@ nav{display:none;position:absolute;top:74px;inset-inline:20px;background:#fff;bo
 
 
 <section class="mini"><div class="w"><div><h2>איך זה עובד</h2><p>שבעה שלבים, מהרעיון ועד הדלת.</p></div><a class="mi" id="mi" href="#process" aria-label="שבעת השלבים, מהרעיון ועד הדלת"></a><a class="b d" href="#process">לכל השלבים ←</a></div></section>
-<section class="sec" id="some"><div class="w"><div class="gh"><h2>העבודות שלנו</h2><a class="b d" href="#work">לכל העבודות ←</a></div><ul class="tz">
-<li><a href="#project-notre-vin"><div class="art"><img src="img/bag.webp" alt=""></div><b>שקיות יין ל־<bdi>Notre Vin</bdi></b></a></li>
-<li><a href="#project-writing-stand"><div class="art"><img src="img/stand.webp" alt=""></div><b>עמדת כתיבה לרבי</b></a></li>
-<li><a href="#work"><div class="art"><img src="img/globe.webp" alt=""></div><b>כדור שלג 770</b></a></li>
-<li><a href="#work"><div class="art"><img src="img/siddur.webp" alt=""></div><b>סידור ל־<bdi>CTeen</bdi></b></a></li></ul></div></section>
+<section class="sec" id="some"><div class="w"><h2>העבודות שלנו</h2><ul class="tz" id="tz"></ul><div class="more"><a class="b d" href="#work">לעוד עבודות ←</a></div></div></section>
 
 <style>
 .rev{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;margin:44px 0 28px;padding-bottom:6px;scrollbar-width:none}.rev li{flex:0 0 min(440px,86%);scroll-snap-align:start;display:flex;flex-direction:column}
@@ -329,6 +325,7 @@ $('story2').innerHTML=$('story').innerHTML.replace(/<(\/?)p>/g,(m,c)=>c?'</p></d
 // quote button: opens WhatsApp with the product's name and its own link
 const SITE=/(^|\.)chinakams\.com$|\.netlify\.app$/.test(location.hostname)?location.origin+'/':'https://chinakams.com/';
 const quote=(n,h)=>`<a class="q" href="${WA}?text=${encodeURIComponent('שלום מנחם, אשמח לקבל הצעת מחיר עבור המוצר: '+n.replace(/<[^>]+>/g,'')+'\n'+SITE+'#'+h)}">${document.querySelector('.fl .wa').innerHTML}<span>לקבלת הצעת מחיר</span></a>`;
+$('tz').innerHTML=PROJECTS.slice(0,9).map(p=>`<li><a href="#project-${p.id}"><div class="art">${p.cover?`<img src="${p.cover}" alt="" loading="lazy">`:p.pics?`<img class="fit" src="${p.cut}" alt="" loading="lazy">`:art(p)}</div><b>${p.name}</b></a></li>`).join('');
 $('grid').innerHTML=PROJECTS.map((p,i)=>`<li><a href="#project-${p.id}"><div class="art c${[0,3,1,3,2,0,3][i]}">${p.cover?`<img src="${p.cover}" alt="">`:p.pics?`<img class="fit" src="${p.cut}" alt="">`:art(p)}</div><h3>${p.name}</h3>${p.client?`<p>${p.client}</p>`:''}</a>${quote(p.name,'project-'+p.id)}</li>`).join('');
 $('gal').innerHTML=GALLERY.map(g=>`<li id="item-${g[0]}"><img src="img/${g[0]}.webp" alt="${g[1]}" loading="lazy"><b>${g[1]}</b><span>${g[2]}</span>${quote(g[1]+(g[2]?' ('+g[2]+')':''),'item-'+g[0])}</li>`).join('');
 const strip=(id,l)=>$(id).innerHTML=[0,1,2,3,4].map(k=>l.map(x=>`<i style="background:${x[2]||'#fff'}"><img src="img/l-${x[0]}.webp" alt="${k?'':x[1]}"></i>`).join('')).join('');
@@ -448,13 +445,18 @@ addEventListener('hashchange',onHash);route();
 <style>
 /* hover lift: on a mouse, things rise a little and settle back when the pointer leaves */
 @media(hover:hover) and (pointer:fine){
-:is(.b,button,nav a,.ti,.fl a,.art,li,figure,blockquote,.pc,.mi,.logo,footer a),:is(img,svg):not(:is(a,button,li,figure,.art,.pc,.mi,.logo,.tok,.si,.sea) *){transition:translate .28s cubic-bezier(.2,.8,.3,1),scale .28s cubic-bezier(.2,.8,.3,1),box-shadow .28s,filter .28s}
-:is(.b,button,nav a,.ti,.fl a,.art,li,figure,blockquote,.pc,.mi,.logo,footer a):hover,:is(img,svg):not(:is(a,button,li,figure,.art,.pc,.mi,.logo,.tok,.si,.sea) *):hover{translate:0 -6px;scale:1.03}
+:is(.b,button,nav a,.ti,.fl a,.art,li,figure,blockquote,.pc,.mi svg,.logo,footer a),:is(img,svg):not(:is(a,button,li,figure,.art,.pc,.mi,.logo,.tok,.si,.sea) *){transition:translate .28s cubic-bezier(.2,.8,.3,1),scale .28s cubic-bezier(.2,.8,.3,1),box-shadow .28s,filter .28s}
+:is(.b,button,nav a,.ti,.fl a,.art,li,figure,blockquote,.pc,.mi svg,.logo,footer a):hover,:is(img,svg):not(:is(a,button,li,figure,.art,.pc,.mi,.logo,.tok,.si,.sea) *):hover{translate:0 -6px;scale:1.03}
 :is(.b,button,.ti,.fl a,.art,.gal img,.pc):hover,li:hover>a>.art{box-shadow:0 16px 34px rgb(90 30 8/.26)}
 :is(img,svg):not(:is(a,button,li,figure,.art,.pc,.mi,.logo,.tok,.si,.sea) *):hover{filter:drop-shadow(0 12px 16px rgb(90 30 8/.28))}
 .grid li:hover,.gal li:hover,.route li:hover{scale:1.02}
 :is(.brush,.tok,.sea):hover{translate:none;scale:none;filter:none}
+.why li{transition:background .25s,border-color .25s,color .25s,translate .28s,scale .28s}.why li:not(:first-child):hover{background:var(--sun);border-color:var(--sun);color:var(--ink)}.why li:not(:first-child):hover p{color:var(--ink)}.why li:not(:first-child):hover svg{color:#c8321e}
+.mi svg:hover{translate:0 -8px;scale:1.14;box-shadow:0 14px 26px rgb(90 30 8/.28)}
 }
+#some .tz{grid-template-columns:repeat(3,1fr);gap:18px 16px;margin-top:22px}#some .tz .art{height:190px;border-radius:16px}#some .tz b{font-size:1rem}
+#some .more{text-align:center;margin-top:28px}
+@media(max-width:700px){#some .tz{grid-template-columns:repeat(3,1fr);gap:12px 8px}#some .tz .art{height:104px;border-radius:12px}#some .tz b{font-size:.82rem;line-height:1.2}}
 @media(prefers-reduced-motion:reduce){*:hover{translate:none!important;scale:none!important}}
 </style>
 </body></html>
